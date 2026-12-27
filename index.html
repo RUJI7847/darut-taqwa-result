@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বার্ষিক পরীক্ষার ফলাফল (মার্কশিটসহ) | দারুত তাকওয়া নূরানী মাদ্রাসা</title>
+  <meta name="description" content="দারুত তাকওয়া নূরানী মাদ্রাসা — বার্ষিক পরীক্ষা ২০২৬-এর ফলাফল ও মার্কশিট দেখার পাতা।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="green-banner no-print">
+      <div class="banner-inner">
+        <div class="banner-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
+            <circle cx="32" cy="32" r="25" stroke="#119944" stroke-width="2" />
+            <path d="M18 40c4.8-2.8 9.2-2.8 14 0 4.8-2.8 9.2-2.8 14 0V24c-4.8-2.8-9.2-2.8-14 0-4.8-2.8-9.2-2.8-14 0v16z" stroke="#0E7C36" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M32 24v16" stroke="#119944" stroke-width="2.2" />
+          </svg>
+        </div>
+        <div class="banner-text">
+          <h1 id="header-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h1>
+          <p id="header-subtitle">বার্ষিক পরীক্ষার ফলাফল (মার্কশিটসহ)</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="form-panel no-print" aria-label="ফলাফল অনুসন্ধান ফরম">
+        <div class="form-panel-head">
+          <p class="form-head-note">ফলাফল দেখতে নিচের তথ্য প্রদান করুন</p>
+        </div>
+
+        <form id="result-form" class="board-form" novalidate>
+          <div class="form-row">
+            <label class="form-label" for="exam-select">পরীক্ষার নাম</label>
+            <div class="form-control-wrap">
+              <select id="exam-select" name="exam" class="form-control">
+                <option value="annual" selected>বার্ষিক পরীক্ষা</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="year-select">পরীক্ষার সাল</label>
+            <div class="form-control-wrap">
+              <select id="year-select" name="year" class="form-control">
+                <option value="2026" selected>২০২৬</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="class-select">শ্রেণি <span class="req">*</span></label>
+            <div class="form-control-wrap">
+              <select id="class-select" name="class" class="form-control" required>
+                <option value="">শ্রেণি নির্বাচন করুন</option>
+                <option value="nursery">নার্সারি</option>
+                <option value="class1">১ম শ্রেণি</option>
+                <option value="class2">২য় শ্রেণি</option>
+                <option value="class3">৩য় শ্রেণি</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="roll-input">রোল নম্বর <span class="req">*</span></label>
+            <div class="form-control-wrap">
+              <input
+                id="roll-input"
+                name="roll"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                class="form-control"
+                placeholder="বাংলা বা ইংরেজি অঙ্কে রোল লিখুন (যেমন: ৫ বা 5)"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="reset-btn" class="btn btn-secondary">রিসেট</button>
+            <button type="submit" id="search-btn" class="btn btn-primary">
+              <span class="btn-label">ফলাফল দেখুন</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="error-box" class="error-panel hidden" role="alert" aria-live="polite">
+        <span class="error-mark" aria-hidden="true">!</span>
+        <p id="error-message" class="error-text">এই রোলের ফল পাওয়া যায়নি</p>
+      </section>
+
+      <section id="result-card" class="marksheet-panel hidden" aria-live="polite">
+        <div class="marksheet-banner">
+          <h2 id="res-madrasa" class="ms-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
+          <p id="res-exam" class="ms-exam">বার্ষিক পরীক্ষা ২০২৬</p>
+          <span class="ms-tag">নম্বরপত্র (মার্কশিট)</span>
+        </div>
+
+        <div class="marksheet-body">
+          <table class="info-table" aria-label="শিক্ষার্থীর তথ্য">
+            <tbody>
+              <tr>
+                <th>শিক্ষার্থীর নাম</th>
+                <td colspan="3" id="res-name" class="student-name-cell"></td>
+              </tr>
+              <tr>
+                <th>শ্রেণি</th>
+                <td id="res-class"></td>
+                <th>রোল নম্বর</th>
+                <td id="res-roll" class="bold-cell"></td>
+              </tr>
+              <tr>
+                <th>মোট নম্বর</th>
+                <td id="res-total" class="bold-cell"></td>
+                <th>গড় নম্বর</th>
+                <td id="res-average" class="bold-cell"></td>
+              </tr>
+              <tr id="grade-merit-row">
+                <th>গ্রেড</th>
+                <td id="grade-cell">
+                  <span id="res-grade" class="grade-pill"></span>
+                </td>
+                <th id="merit-label-cell">মেধাক্রম</th>
+                <td id="res-merit" class="bold-cell merit-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div id="pending-banner" class="pending-notice hidden" role="status">
+            <strong>বিজ্ঞপ্তি:</strong> <span id="pending-text"></span>
+          </div>
+
+          <h3 class="subject-heading">বিষয়ভিত্তিক প্রাপ্ত নম্বর</h3>
+
+          <div class="table-scroll">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th class="col-sl">ক্রম</th>
+                  <th class="col-subj">বিষয়</th>
+                  <th class="col-full">পূর্ণমান</th>
+                  <th class="col-mark">প্রাপ্ত নম্বর</th>
+                </tr>
+              </thead>
+              <tbody id="marks-tbody"></tbody>
+              <tfoot>
+                <tr class="marks-total-row">
+                  <td colspan="2">সর্বমোট</td>
+                  <td class="num-cell" id="tfoot-full">৮০০</td>
+                  <td class="num-cell" id="tfoot-total"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="sheet-actions no-print">
+            <button type="button" id="print-btn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>ছাপান</span>
+            </button>
+
+            <button type="button" id="copy-btn" class="btn btn-outline-green">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-text">লিংক কপি করুন</span>
+            </button>
+
+            <button type="button" id="share-btn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>শেয়ার করুন</span>
+            </button>
+          </div>
+
+          <p id="toast-msg" class="toast-msg hidden no-print" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p>দারুত তাকওয়া নূরানী মাদ্রাসা &bull; বার্ষিক পরীক্ষা ২০২৬</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

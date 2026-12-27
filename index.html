@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বার্ষিক পরীক্ষার ফলাফল (মার্কশিটসহ) | দারুত তাকওয়া নূরানী মাদ্রাসা</title>
-  <meta name="description" content="দারুত তাকওয়া নূরানী মাদ্রাসা — বার্ষিক পরীক্ষা ২০২৬-এর ফলাফল ও মার্কশিট দেখার পাতা।" />
+  <title>পরীক্ষার ফলাফল (মার্কশিটসহ) | দারুত তাকওয়া নূরানী মাদ্রাসা</title>
+  <meta name="description" content="দারুত তাকওয়া নূরানী মাদ্রাসা — পরীক্ষার ফলাফল ও নম্বরপত্র (মার্কশিট) দেখার পাতা।" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,17 +15,18 @@
   <div class="page-shell">
     <header class="green-banner no-print">
       <div class="banner-inner">
-        <div class="banner-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-            <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
-            <circle cx="32" cy="32" r="25" stroke="#119944" stroke-width="2" />
-            <path d="M18 40c4.8-2.8 9.2-2.8 14 0 4.8-2.8 9.2-2.8 14 0V24c-4.8-2.8-9.2-2.8-14 0-4.8-2.8-9.2-2.8-14 0v16z" stroke="#0E7C36" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M32 24v16" stroke="#119944" stroke-width="2.2" />
-          </svg>
+        <div class="banner-logo-wrap">
+          <img
+            src="./logo.jpg"
+            alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
+            class="banner-logo"
+            width="60"
+            height="60"
+          />
         </div>
         <div class="banner-text">
           <h1 id="header-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h1>
-          <p id="header-subtitle">বার্ষিক পরীক্ষার ফলাফল (মার্কশিটসহ)</p>
+          <p id="header-subtitle">পরীক্ষার ফলাফল (মার্কশিটসহ)</p>
         </div>
       </div>
     </header>
@@ -37,19 +39,30 @@
 
         <form id="result-form" class="board-form" novalidate>
           <div class="form-row">
-            <label class="form-label" for="exam-select">পরীক্ষার নাম</label>
+            <label class="form-label" for="exam-select">পরীক্ষার নাম <span class="req">*</span></label>
             <div class="form-control-wrap">
-              <select id="exam-select" name="exam" class="form-control">
+              <select id="exam-select" name="exam" class="form-control" required>
+                <option value="monthly_feb">মাসিক টেস্ট (ফেব্রুয়ারি)</option>
+                <option value="monthly_mar">মাসিক টেস্ট (মার্চ)</option>
+                <option value="term1">প্রথম সাময়িক পরীক্ষা</option>
+                <option value="monthly_may">মাসিক টেস্ট (মে)</option>
+                <option value="monthly_jun">মাসিক টেস্ট (জুন)</option>
+                <option value="monthly_jul">মাসিক টেস্ট (জুলাই)</option>
+                <option value="term2">দ্বিতীয় সাময়িক পরীক্ষা</option>
+                <option value="monthly_sep">মাসিক টেস্ট (সেপ্টেম্বর)</option>
+                <option value="monthly_oct">মাসিক টেস্ট (অক্টোবর)</option>
+                <option value="monthly_nov">মাসিক টেস্ট (নভেম্বর)</option>
                 <option value="annual" selected>বার্ষিক পরীক্ষা</option>
               </select>
             </div>
           </div>
 
           <div class="form-row">
-            <label class="form-label" for="year-select">পরীক্ষার সাল</label>
+            <label class="form-label" for="year-select">পরীক্ষার সাল <span class="req">*</span></label>
             <div class="form-control-wrap">
-              <select id="year-select" name="year" class="form-control">
+              <select id="year-select" name="year" class="form-control" required>
                 <option value="2026" selected>২০২৬</option>
+                <option value="2027">২০২৭</option>
               </select>
             </div>
           </div>
@@ -93,15 +106,29 @@
       </section>
 
       <section id="error-box" class="error-panel hidden" role="alert" aria-live="polite">
-        <span class="error-mark" aria-hidden="true">!</span>
+        <span class="error-mark" id="error-mark" aria-hidden="true">!</span>
         <p id="error-message" class="error-text">এই রোলের ফল পাওয়া যায়নি</p>
       </section>
 
       <section id="result-card" class="marksheet-panel hidden" aria-live="polite">
-        <div class="marksheet-banner">
-          <h2 id="res-madrasa" class="ms-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
-          <p id="res-exam" class="ms-exam">বার্ষিক পরীক্ষা ২০২৬</p>
-          <span class="ms-tag">নম্বরপত্র (মার্কশিট)</span>
+        <div class="marksheet-header">
+          <div class="ms-top-row">
+            <img
+              src="./logo.jpg"
+              alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
+              class="ms-logo"
+              width="74"
+              height="74"
+            />
+            <div class="ms-institution">
+              <h2 id="res-madrasa" class="ms-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
+              <p id="res-address" class="ms-address">নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
+            </div>
+          </div>
+          <div class="ms-title-block">
+            <p id="res-exam" class="ms-exam">বার্ষিক পরীক্ষা — ২০২৬</p>
+            <span class="ms-tag">নম্বরপত্র / মার্কশিট</span>
+          </div>
         </div>
 
         <div class="marksheet-body">
@@ -118,18 +145,10 @@
                 <td id="res-roll" class="bold-cell"></td>
               </tr>
               <tr>
-                <th>মোট নম্বর</th>
-                <td id="res-total" class="bold-cell"></td>
-                <th>গড় নম্বর</th>
-                <td id="res-average" class="bold-cell"></td>
-              </tr>
-              <tr id="grade-merit-row">
-                <th>গ্রেড</th>
-                <td id="grade-cell">
-                  <span id="res-grade" class="grade-pill"></span>
-                </td>
-                <th id="merit-label-cell">মেধাক্রম</th>
-                <td id="res-merit" class="bold-cell merit-cell"></td>
+                <th>শিক্ষাবর্ষ</th>
+                <td id="res-year" class="bold-cell"></td>
+                <th>পরীক্ষার নাম</th>
+                <td id="res-exam-short"></td>
               </tr>
             </tbody>
           </table>
@@ -144,10 +163,12 @@
             <table class="marks-table">
               <thead>
                 <tr>
-                  <th class="col-sl">ক্রম</th>
+                  <th class="col-sl">ক্রমিক</th>
                   <th class="col-subj">বিষয়</th>
-                  <th class="col-full">পূর্ণমান</th>
-                  <th class="col-mark">প্রাপ্ত নম্বর</th>
+                  <th class="col-num">পূর্ণমান</th>
+                  <th class="col-num">পাস নম্বর</th>
+                  <th class="col-num">প্রাপ্ত নম্বর</th>
+                  <th class="col-grade">গ্রেড</th>
                 </tr>
               </thead>
               <tbody id="marks-tbody"></tbody>
@@ -155,10 +176,58 @@
                 <tr class="marks-total-row">
                   <td colspan="2">সর্বমোট</td>
                   <td class="num-cell" id="tfoot-full">৮০০</td>
+                  <td class="num-cell">—</td>
                   <td class="num-cell" id="tfoot-total"></td>
+                  <td class="num-cell" id="tfoot-grade"></td>
                 </tr>
               </tfoot>
             </table>
+          </div>
+
+          <div class="summary-section" aria-label="ফলাফলের সারসংক্ষেপ">
+            <h3 class="subject-heading">সারসংক্ষেপ</h3>
+            <div class="summary-grid" id="summary-grid">
+              <div class="summary-item">
+                <span class="sum-label">মোট নম্বর</span>
+                <strong id="res-total" class="sum-value"></strong>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">গড়</span>
+                <strong id="res-average" class="sum-value"></strong>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">গ্রেড</span>
+                <strong class="sum-value"><span id="res-grade" class="grade-pill"></span></strong>
+              </div>
+              <div class="summary-item" id="merit-item">
+                <span class="sum-label">মেধাক্রম</span>
+                <strong id="res-merit" class="sum-value merit-cell"></strong>
+              </div>
+              <div class="summary-item">
+                <span class="sum-label">ফলাফল</span>
+                <strong class="sum-value"><span id="res-status" class="status-pill"></span></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="signature-section" aria-label="স্বাক্ষর ও সিল">
+            <div class="sig-box">
+              <div class="sig-space"></div>
+              <div class="sig-line"></div>
+              <p class="sig-label">শ্রেণি শিক্ষকের স্বাক্ষর</p>
+            </div>
+
+            <div class="seal-box" aria-label="মাদ্রাসার সিলের স্থান">
+              <div class="seal-circle">
+                <span>মাদ্রাসার<br />সিল</span>
+              </div>
+            </div>
+
+            <div class="sig-box">
+              <div class="sig-space"></div>
+              <div class="sig-line"></div>
+              <p class="sig-label">পরিচালকের স্বাক্ষর</p>
+            </div>
           </div>
 
           <div class="sheet-actions no-print">
@@ -197,7 +266,7 @@
     </main>
 
     <footer class="site-footer no-print">
-      <p>দারুত তাকওয়া নূরানী মাদ্রাসা &bull; বার্ষিক পরীক্ষা ২০২৬</p>
+      <p>দারুত তাকওয়া নূরানী মাদ্রাসা &bull; নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
     </footer>
   </div>
 

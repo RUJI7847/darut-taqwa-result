@@ -51,16 +51,16 @@ body {
   padding: 12px 10px 24px;
 }
 
-/* Top Green Banner (Board Result Style) */
+/* Top Green Banner */
 .green-banner {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto 18px;
   background: linear-gradient(180deg, #13a84e 0%, var(--green-main) 55%, var(--green-dark) 100%);
   color: var(--white);
   border-radius: 8px;
   box-shadow: 0 3px 10px rgba(10, 122, 54, 0.22);
-  padding: 16px 18px;
+  padding: 14px 18px;
 }
 
 .banner-inner {
@@ -71,13 +71,25 @@ body {
   position: relative;
 }
 
-.banner-emblem {
+.banner-logo-wrap {
   flex-shrink: 0;
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.banner-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .banner-text {
@@ -87,7 +99,7 @@ body {
 
 .banner-text h1 {
   margin: 0;
-  font-size: clamp(1.38rem, 4.5vw, 1.9rem);
+  font-size: clamp(1.38rem, 4.5vw, 1.92rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.25;
@@ -95,7 +107,7 @@ body {
 
 .banner-text p {
   margin: 4px 0 0;
-  font-size: clamp(1.05rem, 3.3vw, 1.22rem);
+  font-size: clamp(1.04rem, 3.2vw, 1.2rem);
   font-weight: 500;
   color: #ecfff2;
 }
@@ -103,7 +115,7 @@ body {
 /* Main Container */
 .main-container {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto;
   flex: 1;
 }
@@ -161,7 +173,7 @@ body {
   min-height: 48px;
   padding: 10px 14px;
   font-family: inherit;
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 500;
   color: var(--text);
   background: var(--white);
@@ -197,7 +209,7 @@ body {
   padding: 10px 22px;
   border-radius: 6px;
   font-family: inherit;
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
@@ -242,7 +254,7 @@ body {
   background: #e7ecf0;
 }
 
-/* Error Panel */
+/* Alert / Unpublished Panel */
 .error-panel {
   background: var(--red-bg);
   border: 1.5px solid var(--red-border);
@@ -252,6 +264,11 @@ body {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
+}
+
+.error-panel.notice-info {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
 }
 
 .error-mark {
@@ -268,6 +285,10 @@ body {
   justify-content: center;
 }
 
+.error-panel.notice-info .error-mark {
+  background: var(--amber-text);
+}
+
 .error-text {
   margin: 0;
   font-size: 1.2rem;
@@ -275,52 +296,93 @@ body {
   color: var(--red-text);
 }
 
-/* Marksheet Panel */
+.error-panel.notice-info .error-text {
+  color: var(--amber-text);
+}
+
+/* Standard Marksheet Panel */
 .marksheet-panel {
   background: var(--white);
-  border: 1.5px solid var(--green-border);
+  border: 2px solid var(--green-dark);
   border-radius: 8px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
   overflow: hidden;
   margin-bottom: 18px;
 }
 
-.marksheet-banner {
-  background: var(--green-soft);
+.marksheet-header {
+  background: linear-gradient(180deg, #f2fbf5 0%, #ffffff 100%);
   border-bottom: 2px solid var(--green-main);
+  padding: 18px 18px 14px;
+}
+
+.ms-top-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 16px 14px 14px;
+  gap: 10px;
+}
+
+.ms-logo {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green-border);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.ms-institution {
+  text-align: center;
 }
 
 .ms-madrasa {
   margin: 0;
-  font-size: clamp(1.35rem, 4.3vw, 1.72rem);
+  font-size: clamp(1.38rem, 4.4vw, 1.78rem);
   font-weight: 700;
   color: var(--green-deep);
+  line-height: 1.25;
+}
+
+.ms-address {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #384955;
+}
+
+.ms-title-block {
+  text-align: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #b9d7c3;
 }
 
 .ms-exam {
-  margin: 3px 0 8px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.16rem;
   font-weight: 700;
-  color: #203229;
+  color: #1c2c22;
 }
 
 .ms-tag {
   display: inline-block;
-  padding: 2px 14px;
+  padding: 3px 16px;
   border-radius: 4px;
-  background: var(--green-main);
+  background: var(--green-dark);
   color: var(--white);
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .marksheet-body {
   padding: 16px;
 }
 
-/* Student Info Table (Classic Board Marksheet Style) */
+/* Student Info Table */
 .info-table {
   width: 100%;
   border-collapse: collapse;
@@ -331,7 +393,7 @@ body {
 .info-table th,
 .info-table td {
   border: 1px solid #cbd5dc;
-  padding: 10px 12px;
+  padding: 9px 12px;
   text-align: left;
   vertical-align: middle;
 }
@@ -340,7 +402,7 @@ body {
   background: #f3f7f4;
   color: #24382c;
   font-weight: 700;
-  width: 24%;
+  width: 22%;
 }
 
 .info-table td {
@@ -356,20 +418,146 @@ body {
 
 .bold-cell {
   font-weight: 700;
+  font-size: 1.15rem;
+}
+
+/* Pending Re-exam Notice */
+.pending-notice {
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  background: var(--amber-bg);
+  border: 2px solid var(--amber-border);
+  border-radius: 6px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--amber-text);
+  line-height: 1.45;
+}
+
+/* Subject Marks Table */
+.subject-heading {
+  margin: 6px 0 10px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.1rem;
+}
+
+.marks-table th,
+.marks-table td {
+  border: 1px solid #c2cfc7;
+  padding: 10px 8px;
+}
+
+.marks-table thead th {
+  background: var(--green-dark);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.04rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.marks-table thead th.col-subj {
+  text-align: left;
+}
+
+.marks-table tbody tr:nth-child(even) {
+  background: #f8fbf9;
+}
+
+.sl-cell,
+.num-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.subj-cell {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mark-val {
+  font-weight: 700;
   font-size: 1.18rem;
+  color: #112a1b;
+}
+
+.subj-grade {
+  display: inline-block;
+  min-width: 34px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.marks-total-row td {
+  background: var(--green-soft);
+  font-weight: 700;
+  font-size: 1.16rem;
+  color: var(--green-deep);
+  border-top: 2px solid var(--green-main);
+}
+
+/* Summary Section */
+.summary-section {
+  margin-top: 16px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-item {
+  border: 1px solid #cbd8cf;
+  background: #f9fcfa;
+  border-radius: 6px;
+  padding: 10px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.sum-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sum-value {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .merit-cell {
   color: var(--green-deep);
 }
 
-/* Grade Pill */
-.grade-pill {
+/* Grade & Result Status Pills */
+.grade-pill,
+.status-pill {
   display: inline-block;
   padding: 2px 12px;
   border-radius: 4px;
   font-weight: 700;
-  font-size: 1.16rem;
+  font-size: 1.08rem;
 }
 
 .grade-top {
@@ -402,85 +590,57 @@ body {
   border: 1px solid var(--amber-border);
 }
 
-/* Pending Re-exam Notice */
-.pending-notice {
-  margin: 0 0 16px;
-  padding: 13px 15px;
-  background: var(--amber-bg);
-  border: 2px solid var(--amber-border);
-  border-radius: 6px;
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--amber-text);
-  line-height: 1.45;
+/* Signatures & Seal Row */
+.signature-section {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px dashed #cdd9d1;
 }
 
-/* Subject Marks Table */
-.subject-heading {
-  margin: 4px 0 10px;
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--green-deep);
-}
-
-.table-scroll {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.marks-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1.14rem;
-}
-
-.marks-table th,
-.marks-table td {
-  border: 1px solid #c6d2ca;
-  padding: 11px 10px;
-}
-
-.marks-table thead th {
-  background: var(--green-dark);
-  color: var(--white);
-  font-weight: 700;
-  font-size: 1.08rem;
-  text-align: left;
-}
-
-.marks-table thead th.col-sl,
-.marks-table thead th.col-full,
-.marks-table thead th.col-mark {
+.sig-box {
   text-align: center;
 }
 
-.marks-table tbody tr:nth-child(even) {
-  background: #f8fbf9;
+.sig-space {
+  height: 44px;
 }
 
-.sl-cell,
-.num-cell {
+.sig-line {
+  border-top: 1.5px solid #3c4d43;
+  margin: 0 auto 6px;
+  max-width: 190px;
+}
+
+.sig-label {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #24382c;
+}
+
+.seal-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 1.5px dashed #7f9788;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.subj-cell {
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text);
-}
-
-.mark-val {
-  font-weight: 700;
-  font-size: 1.22rem;
-  color: #112a1b;
-}
-
-.marks-total-row td {
-  background: var(--green-soft);
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--green-deep);
-  border-top: 2px solid var(--green-main);
+  color: #6b7d72;
+  line-height: 1.25;
 }
 
 /* Sheet Action Buttons */
@@ -488,7 +648,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid #e4ebe6;
 }
@@ -508,11 +668,11 @@ body {
 /* Footer */
 .site-footer {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   margin: 10px auto 0;
   text-align: center;
   color: var(--muted);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   padding: 8px 6px;
 }
 
@@ -520,8 +680,8 @@ body {
   margin: 0;
 }
 
-/* Mobile info table stack for narrow phones (< 460px) */
-@media (max-width: 480px) {
+/* Mobile refinements (< 520px) */
+@media (max-width: 520px) {
   .form-actions {
     flex-direction: column-reverse;
   }
@@ -543,10 +703,6 @@ body {
     border-top: 1px solid #cbd5dc;
   }
 
-  .info-table tr:first-child {
-    border-top: 1px solid #cbd5dc;
-  }
-
   .info-table tr:last-child {
     border-bottom: 1px solid #cbd5dc;
   }
@@ -556,7 +712,7 @@ body {
     border: none;
     border-bottom: 1px solid #e3e9ed;
     width: auto;
-    padding: 9px 10px;
+    padding: 8px 10px;
   }
 
   .info-table tr td[colspan="3"] {
@@ -566,6 +722,25 @@ body {
   .info-table th {
     border-right: 1px solid #e3e9ed;
   }
+
+  .marks-table {
+    font-size: 1rem;
+  }
+
+  .marks-table th,
+  .marks-table td {
+    padding: 8px 6px;
+  }
+
+  .seal-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 0.78rem;
+  }
+
+  .sig-label {
+    font-size: 0.9rem;
+  }
 }
 
 /* Desktop / Tablet */
@@ -574,9 +749,9 @@ body {
     padding: 20px 16px 32px;
   }
 
-  .banner-emblem {
+  .banner-logo-wrap {
     position: absolute;
-    left: 4px;
+    left: 2px;
   }
 
   .board-form {
@@ -603,21 +778,37 @@ body {
     padding: 20px 24px 24px;
   }
 
+  .summary-grid.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .summary-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .sheet-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Print Layout */
+/* A4 Print Layout — Only the Marksheet Prints */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
 @media print {
   body {
     background: #ffffff;
     color: #000000;
-    font-size: 13.5px;
+    font-size: 12.5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .page-shell {
     padding: 0;
+    min-height: auto;
   }
 
   .no-print {
@@ -626,29 +817,48 @@ body {
 
   .main-container {
     max-width: 100%;
+    margin: 0;
   }
 
   .marksheet-panel {
-    border: 1.5px solid #000000;
+    border: 2px solid #000000;
     box-shadow: none;
     border-radius: 0;
+    margin: 0;
+    page-break-inside: avoid;
   }
 
-  .marksheet-banner {
+  .marksheet-header {
     background: #ffffff !important;
     border-bottom: 1.5px solid #000000;
-    padding: 12px 10px;
+    padding: 12px 14px 10px;
+  }
+
+  .ms-logo {
+    width: 64px;
+    height: 64px;
+    border: 1px solid #333333;
   }
 
   .ms-madrasa,
+  .ms-address,
   .ms-exam {
-    color: #000000;
+    color: #000000 !important;
   }
 
   .ms-tag {
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #000000;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1.2px solid #000000;
+  }
+
+  .marksheet-body {
+    padding: 12px 16px 14px;
+  }
+
+  .info-table {
+    font-size: 12.5px;
+    margin-bottom: 10px;
   }
 
   .info-table th,
@@ -656,26 +866,79 @@ body {
   .marks-table th,
   .marks-table td {
     border: 1px solid #333333 !important;
-    padding: 7px 9px;
+    padding: 6px 8px;
     color: #000000 !important;
   }
 
   .info-table th,
   .marks-table thead th,
   .marks-total-row td {
-    background: #f2f2f2 !important;
+    background: #f0f0f0 !important;
     color: #000000 !important;
   }
 
-  .grade-pill {
+  .marks-table {
+    font-size: 12.5px;
+  }
+
+  .summary-section {
+    margin-top: 10px;
+  }
+
+  .summary-grid.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .summary-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .summary-item {
+    border: 1px solid #333333 !important;
+    background: #ffffff !important;
+    padding: 6px 6px;
+  }
+
+  .grade-pill,
+  .status-pill,
+  .subj-grade {
     background: #ffffff !important;
     color: #000000 !important;
-    border: 1px solid #000000 !important;
+    border: 1px solid #333333 !important;
   }
 
   .pending-notice {
     background: #ffffff !important;
     color: #000000 !important;
     border: 1.5px solid #000000 !important;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+
+  .signature-section {
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px dashed #666666;
+  }
+
+  .sig-space {
+    height: 36px;
+  }
+
+  .sig-line {
+    border-top: 1.2px solid #000000;
+  }
+
+  .sig-label {
+    color: #000000;
+    font-size: 12px;
+  }
+
+  .seal-circle {
+    width: 68px;
+    height: 68px;
+    border: 1.2px dashed #444444;
+    color: #444444;
   }
 }

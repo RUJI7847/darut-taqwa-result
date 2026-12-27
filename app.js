@@ -1,6 +1,20 @@
 'use strict';
 
 (function () {
+  const EXAM_CONFIG = {
+    monthly_feb: { label: 'মাসিক টেস্ট (ফেব্রুয়ারি)', fullMark: 50, passMark: 17 },
+    monthly_mar: { label: 'মাসিক টেস্ট (মার্চ)', fullMark: 50, passMark: 17 },
+    term1: { label: 'প্রথম সাময়িক পরীক্ষা', fullMark: 100, passMark: 33 },
+    monthly_may: { label: 'মাসিক টেস্ট (মে)', fullMark: 50, passMark: 17 },
+    monthly_jun: { label: 'মাসিক টেস্ট (জুন)', fullMark: 50, passMark: 17 },
+    monthly_jul: { label: 'মাসিক টেস্ট (জুলাই)', fullMark: 50, passMark: 17 },
+    term2: { label: 'দ্বিতীয় সাময়িক পরীক্ষা', fullMark: 100, passMark: 33 },
+    monthly_sep: { label: 'মাসিক টেস্ট (সেপ্টেম্বর)', fullMark: 50, passMark: 17 },
+    monthly_oct: { label: 'মাসিক টেস্ট (অক্টোবর)', fullMark: 50, passMark: 17 },
+    monthly_nov: { label: 'মাসিক টেস্ট (নভেম্বর)', fullMark: 50, passMark: 17 },
+    annual: { label: 'বার্ষিক পরীক্ষা', fullMark: 100, passMark: 33 },
+  };
+
   const CLASS_LABELS = {
     nursery: 'নার্সারি',
     class1: '১ম শ্রেণি',
@@ -84,9 +98,7 @@
 
   function formatMerit(merit) {
     if (merit === null || merit === undefined) return '';
-    if (typeof merit === 'string') {
-      return merit.trim();
-    }
+    if (typeof merit === 'string') return merit.trim();
     if (typeof merit === 'number' && Number.isFinite(merit)) {
       const ordinals = {
         1: '১ম',
@@ -105,6 +117,18 @@
     return String(merit).trim();
   }
 
+  function computeSubjectGrade(mark, fullMark, passMark) {
+    if (typeof mark !== 'number' || !Number.isFinite(mark)) return '—';
+    if (mark < passMark) return 'F';
+    const pct = (mark / fullMark) * 100;
+    if (pct >= 80) return 'A+';
+    if (pct >= 70) return 'A';
+    if (pct >= 60) return 'A-';
+    if (pct >= 50) return 'B';
+    if (pct >= 40) return 'C';
+    return 'D';
+  }
+
   function gradeStyleClass(grade) {
     if (grade === 'Pending') return 'grade-pending';
     if (grade === 'A+' || grade === 'A') return 'grade-top';
@@ -113,10 +137,16 @@
     return 'grade-mid';
   }
 
+  function computeResultStatus(grade) {
+    if (grade === 'Pending') return { label: 'Pending', cls: 'grade-pending' };
+    if (grade === 'F') return { label: 'অকৃতকার্য', cls: 'grade-fail' };
+    return { label: 'উত্তীর্ণ', cls: 'grade-top' };
+  }
+
   let dataPromise = null;
   function loadResultsData() {
     if (!dataPromise) {
-      dataPromise = fetch('./results-2026.json', { cache: 'no-cache' })
+      dataPromise = fetch('./results.json', { cache: 'no-cache' })
         .then((resp) => {
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           return resp.json();
@@ -130,30 +160,41 @@
   }
 
   const form = document.getElementById('result-form');
+  const examSelect = document.getElementById('exam-select');
+  const yearSelect = document.getElementById('year-select');
   const classSelect = document.getElementById('class-select');
   const rollInput = document.getElementById('roll-input');
   const resetBtn = document.getElementById('reset-btn');
   const searchBtn = document.getElementById('search-btn');
+
   const errorBox = document.getElementById('error-box');
+  const errorMark = document.getElementById('error-mark');
   const errorMessage = document.getElementById('error-message');
   const resultCard = document.getElementById('result-card');
 
   const resMadrasa = document.getElementById('res-madrasa');
+  const resAddress = document.getElementById('res-address');
   const resExam = document.getElementById('res-exam');
+  const resExamShort = document.getElementById('res-exam-short');
   const resName = document.getElementById('res-name');
   const resClass = document.getElementById('res-class');
   const resRoll = document.getElementById('res-roll');
-  const resTotal = document.getElementById('res-total');
-  const resAverage = document.getElementById('res-average');
-  const resGrade = document.getElementById('res-grade');
-  const gradeCell = document.getElementById('grade-cell');
-  const meritLabelCell = document.getElementById('merit-label-cell');
-  const resMerit = document.getElementById('res-merit');
+  const resYear = document.getElementById('res-year');
+
   const pendingBanner = document.getElementById('pending-banner');
   const pendingText = document.getElementById('pending-text');
   const marksTbody = document.getElementById('marks-tbody');
   const tfootFull = document.getElementById('tfoot-full');
   const tfootTotal = document.getElementById('tfoot-total');
+  const tfootGrade = document.getElementById('tfoot-grade');
+
+  const summaryGrid = document.getElementById('summary-grid');
+  const resTotal = document.getElementById('res-total');
+  const resAverage = document.getElementById('res-average');
+  const resGrade = document.getElementById('res-grade');
+  const meritItem = document.getElementById('merit-item');
+  const resMerit = document.getElementById('res-merit');
+  const resStatus = document.getElementById('res-status');
 
   const printBtn = document.getElementById('print-btn');
   const copyBtn = document.getElementById('copy-btn');
@@ -173,10 +214,12 @@
     }, 3200);
   }
 
-  function showError(message) {
+  function showNotice(message, isUnpublished) {
     lastResult = null;
     resultCard.classList.add('hidden');
-    errorMessage.textContent = message || 'এই রোলের ফল পাওয়া যায়নি';
+    errorBox.classList.toggle('notice-info', Boolean(isUnpublished));
+    errorMark.textContent = isUnpublished ? 'i' : '!';
+    errorMessage.textContent = message;
     errorBox.classList.remove('hidden');
   }
 
@@ -185,30 +228,13 @@
     errorBox.classList.add('hidden');
 
     resMadrasa.textContent = payload.madrasa;
-    resExam.textContent = payload.exam;
+    resAddress.textContent = payload.address;
+    resExam.textContent = `${payload.examName} — ${toBnDigits(payload.year)}`;
+    resExamShort.textContent = payload.examName;
     resName.textContent = payload.student.name;
     resClass.textContent = payload.className;
     resRoll.textContent = toBnDigits(payload.student.roll);
-
-    const fullTotal = payload.fullTotalMarks || 800;
-    resTotal.textContent = `${toBnDigits(payload.student.total)} / ${toBnDigits(fullTotal)}`;
-    resAverage.textContent = toBnDigits(payload.student.average);
-
-    resGrade.textContent = payload.student.grade;
-    resGrade.className = `grade-pill ${gradeStyleClass(payload.student.grade)}`;
-
-    const meritDisplay = formatMerit(payload.student.merit);
-    if (meritDisplay) {
-      gradeCell.removeAttribute('colspan');
-      meritLabelCell.classList.remove('hidden');
-      resMerit.classList.remove('hidden');
-      resMerit.textContent = meritDisplay;
-    } else {
-      meritLabelCell.classList.add('hidden');
-      resMerit.classList.add('hidden');
-      resMerit.textContent = '';
-      gradeCell.setAttribute('colspan', '3');
-    }
+    resYear.textContent = toBnDigits(payload.year);
 
     if (payload.pendingNotice) {
       pendingText.textContent = payload.pendingNotice;
@@ -232,22 +258,70 @@
 
       const tdFull = document.createElement('td');
       tdFull.className = 'num-cell';
-      tdFull.textContent = toBnDigits(payload.fullMarkPerSubject || 100);
+      tdFull.textContent = toBnDigits(payload.fullMarkPerSubject);
+
+      const tdPass = document.createElement('td');
+      tdPass.className = 'num-cell';
+      tdPass.textContent = toBnDigits(payload.passMarkPerSubject);
 
       const tdMark = document.createElement('td');
       tdMark.className = 'num-cell mark-val';
       const rawMark = payload.student.marks[subject];
-      tdMark.textContent = rawMark !== undefined && rawMark !== null ? toBnDigits(rawMark) : '—';
+      if (typeof rawMark === 'number' && Number.isFinite(rawMark)) {
+        tdMark.textContent = toBnDigits(rawMark);
+      } else if (rawMark !== undefined && rawMark !== null && String(rawMark).trim() !== '') {
+        tdMark.textContent = String(rawMark);
+      } else {
+        tdMark.textContent = '—';
+      }
+
+      const tdGrade = document.createElement('td');
+      tdGrade.className = 'num-cell';
+      const subjGrade = computeSubjectGrade(
+        rawMark,
+        payload.fullMarkPerSubject,
+        payload.passMarkPerSubject
+      );
+      const gSpan = document.createElement('span');
+      gSpan.className = `subj-grade ${subjGrade === '—' ? 'grade-mid' : gradeStyleClass(subjGrade)}`;
+      gSpan.textContent = subjGrade;
+      tdGrade.appendChild(gSpan);
 
       tr.appendChild(tdSl);
       tr.appendChild(tdSubj);
       tr.appendChild(tdFull);
+      tr.appendChild(tdPass);
       tr.appendChild(tdMark);
+      tr.appendChild(tdGrade);
       marksTbody.appendChild(tr);
     });
 
-    tfootFull.textContent = toBnDigits(fullTotal);
+    tfootFull.textContent = toBnDigits(payload.fullTotalMarks);
     tfootTotal.textContent = toBnDigits(payload.student.total);
+    tfootGrade.textContent = payload.student.grade;
+
+    resTotal.textContent = `${toBnDigits(payload.student.total)} / ${toBnDigits(payload.fullTotalMarks)}`;
+    resAverage.textContent = toBnDigits(payload.student.average);
+
+    resGrade.textContent = payload.student.grade;
+    resGrade.className = `grade-pill ${gradeStyleClass(payload.student.grade)}`;
+
+    const meritDisplay = formatMerit(payload.student.merit);
+    if (meritDisplay) {
+      resMerit.textContent = meritDisplay;
+      meritItem.classList.remove('hidden');
+      summaryGrid.classList.remove('cols-4');
+      summaryGrid.classList.add('cols-5');
+    } else {
+      resMerit.textContent = '';
+      meritItem.classList.add('hidden');
+      summaryGrid.classList.remove('cols-5');
+      summaryGrid.classList.add('cols-4');
+    }
+
+    const statusObj = computeResultStatus(payload.student.grade);
+    resStatus.textContent = statusObj.label;
+    resStatus.className = `status-pill ${statusObj.cls}`;
 
     resultCard.classList.remove('hidden');
     resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -257,6 +331,8 @@
     const url = new URL(window.location.href);
     url.search = '';
     if (lastResult) {
+      url.searchParams.set('year', lastResult.year);
+      url.searchParams.set('exam', lastResult.examKey);
       url.searchParams.set('class', lastResult.classKey);
       url.searchParams.set('roll', String(lastResult.student.roll));
     }
@@ -279,16 +355,10 @@
     document.body.removeChild(ta);
   }
 
-  async function lookupResult(cls, rawRoll, updateHistory) {
-    const classKey = resolveClassKey(cls);
-    if (!classKey) {
-      showError('অনুগ্রহ করে শ্রেণি নির্বাচন করুন');
-      return;
-    }
-
-    const rollNum = normalizeRoll(rawRoll);
-    if (rollNum === null) {
-      showError('এই রোলের ফল পাওয়া যায়নি');
+  async function lookupResult(year, examKey, cls, rawRoll, updateHistory) {
+    const examMeta = EXAM_CONFIG[examKey];
+    if (!examMeta) {
+      showNotice('এই পরীক্ষার ফল এখনো প্রকাশ হয়নি', true);
       return;
     }
 
@@ -298,12 +368,43 @@
 
     try {
       const data = await loadResultsData();
-      const clsObj = data.classes && data.classes[classKey];
-      const students = clsObj && Array.isArray(clsObj.students) ? clsObj.students : [];
-      const found = students.find((s) => s.roll === rollNum);
+      const yearObj = data.years && data.years[year];
+      const examObj = yearObj && yearObj[examKey];
 
+      // Check if this exam & year has published data before checking roll
+      const hasPublishedClasses =
+        examObj &&
+        examObj.classes &&
+        Object.keys(examObj.classes).some(
+          (k) => Array.isArray(examObj.classes[k].students) && examObj.classes[k].students.length > 0
+        );
+
+      if (!hasPublishedClasses) {
+        showNotice('এই পরীক্ষার ফল এখনো প্রকাশ হয়নি', true);
+        return;
+      }
+
+      const classKey = resolveClassKey(cls);
+      if (!classKey) {
+        showNotice('অনুগ্রহ করে শ্রেণি নির্বাচন করুন', false);
+        return;
+      }
+
+      const clsObj = examObj.classes[classKey];
+      if (!clsObj || !Array.isArray(clsObj.students) || clsObj.students.length === 0) {
+        showNotice('এই পরীক্ষার ফল এখনো প্রকাশ হয়নি', true);
+        return;
+      }
+
+      const rollNum = normalizeRoll(rawRoll);
+      if (rollNum === null) {
+        showNotice('এই রোলের ফল পাওয়া যায়নি', false);
+        return;
+      }
+
+      const found = clsObj.students.find((s) => s.roll === rollNum);
       if (!found) {
-        showError('এই রোলের ফল পাওয়া যায়নি');
+        showNotice('এই রোলের ফল পাওয়া যায়নি', false);
         return;
       }
 
@@ -315,15 +416,23 @@
         }
       });
 
-      const isPendingBoard = classKey === 'class3' && found.grade === 'Pending';
+      const fullMarkPerSubject = examObj.fullMarkPerSubject || examMeta.fullMark;
+      const passMarkPerSubject = examObj.passMarkPerSubject || examMeta.passMark;
+      const isPendingBoard =
+        year === '2026' && examKey === 'annual' && classKey === 'class3' && found.grade === 'Pending';
 
       const payload = {
-        madrasa: data.madrasa,
-        exam: data.exam,
+        madrasa: data.madrasa || 'দারুত তাকওয়া নূরানী মাদ্রাসা',
+        address:
+          data.address || 'নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম',
+        year,
+        examKey,
+        examName: examObj.examName || examMeta.label,
         classKey,
         className: CLASS_LABELS[classKey],
-        fullMarkPerSubject: 100,
-        fullTotalMarks: subjects.length * 100,
+        fullMarkPerSubject,
+        passMarkPerSubject,
+        fullTotalMarks: subjects.length * fullMarkPerSubject,
         subjects,
         student: {
           roll: found.roll,
@@ -343,12 +452,14 @@
 
       if (updateHistory) {
         const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('year', payload.year);
+        nextUrl.searchParams.set('exam', payload.examKey);
         nextUrl.searchParams.set('class', payload.classKey);
         nextUrl.searchParams.set('roll', String(payload.student.roll));
         window.history.replaceState({}, '', nextUrl.toString());
       }
     } catch (_err) {
-      showError('ফলাফল লোড করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+      showNotice('ফলাফল লোড করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।', false);
     } finally {
       searchBtn.disabled = false;
       if (btnLabel) btnLabel.textContent = 'ফলাফল দেখুন';
@@ -357,10 +468,12 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    lookupResult(classSelect.value, rollInput.value, true);
+    lookupResult(yearSelect.value, examSelect.value, classSelect.value, rollInput.value, true);
   });
 
   resetBtn.addEventListener('click', () => {
+    examSelect.value = 'annual';
+    yearSelect.value = '2026';
     classSelect.value = '';
     rollInput.value = '';
     lastResult = null;
@@ -393,10 +506,10 @@
   shareBtn.addEventListener('click', async () => {
     const shareUrl = buildShareUrl();
     const title = lastResult
-      ? `${lastResult.student.name} — ${lastResult.exam} | ${lastResult.madrasa}`
-      : 'বার্ষিক পরীক্ষার ফলাফল (মার্কশিটসহ)';
+      ? `${lastResult.student.name} — ${lastResult.examName} ${toBnDigits(lastResult.year)} | ${lastResult.madrasa}`
+      : 'পরীক্ষার ফলাফল (মার্কশিটসহ)';
     const text = lastResult
-      ? `${lastResult.madrasa} (${lastResult.exam})\nশিক্ষার্থী: ${lastResult.student.name}\nশ্রেণি: ${lastResult.className}, রোল: ${toBnDigits(lastResult.student.roll)}\nমোট নম্বর: ${toBnDigits(lastResult.student.total)}/৮০০, গ্রেড: ${lastResult.student.grade}`
+      ? `${lastResult.madrasa} (${lastResult.examName} ${toBnDigits(lastResult.year)})\nশিক্ষার্থী: ${lastResult.student.name}\nশ্রেণি: ${lastResult.className}, রোল: ${toBnDigits(lastResult.student.roll)}\nমোট নম্বর: ${toBnDigits(lastResult.student.total)}/${toBnDigits(lastResult.fullTotalMarks)}, গ্রেড: ${lastResult.student.grade}`
       : title;
 
     if (navigator.share) {
@@ -416,14 +529,22 @@
     }
   });
 
-  // Preload JSON in background for instant search
+  // Preload results.json in background
   loadResultsData().catch(() => {});
 
-  // Auto-load from deep link query params (?class=...&roll=...)
+  // Auto-load from deep link query params (?year=2026&exam=annual&class=nursery&roll=5)
   const params = new URLSearchParams(window.location.search);
+  const initYear = params.get('year');
+  const initExam = params.get('exam');
   const initClass = params.get('class');
   const initRoll = params.get('roll');
 
+  if (initYear && (initYear === '2026' || initYear === '2027')) {
+    yearSelect.value = initYear;
+  }
+  if (initExam && EXAM_CONFIG[initExam]) {
+    examSelect.value = initExam;
+  }
   if (initClass) {
     const resolved = resolveClassKey(initClass);
     if (resolved) classSelect.value = resolved;
@@ -431,6 +552,6 @@
 
   if (initClass && initRoll) {
     rollInput.value = initRoll;
-    lookupResult(classSelect.value, initRoll, false);
+    lookupResult(yearSelect.value, examSelect.value, classSelect.value, initRoll, false);
   }
 })();

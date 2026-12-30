@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>পরীক্ষার ফলাফল (মার্কশিটসহ) | দারুত তাকওয়া নূরানী মাদ্রাসা</title>
-  <meta name="description" content="দারুত তাকওয়া নূরানী মাদ্রাসা — পরীক্ষার ফলাফল ও নম্বরপত্র (মার্কশিট) দেখার পাতা।" />
+  <title>দারুত তাকওয়া নূরানী মাদ্রাসা — ফলাফল, ক্লাস রুটিন ও নোটিশ</title>
+  <meta name="description" content="দারুত তাকওয়া নূরানী মাদ্রাসা — পরীক্ষার ফলাফল (মার্কশিটসহ), ২০২৭ সালের দুই বেলা ক্লাস রুটিন, ভর্তি তথ্য, নোটিশ ও নিয়মাবলী।" />
   <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,260 +13,550 @@
 </head>
 <body>
   <div class="page-shell">
-    <header class="green-banner no-print">
-      <div class="banner-inner">
-        <div class="banner-logo-wrap">
-          <img
-            src="./logo.jpg"
-            alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
-            class="banner-logo"
-            width="60"
-            height="60"
-          />
-        </div>
-        <div class="banner-text">
-          <h1 id="header-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h1>
-          <p id="header-subtitle">পরীক্ষার ফলাফল (মার্কশিটসহ)</p>
-        </div>
-      </div>
-    </header>
-
-    <main class="main-container">
-      <section class="form-panel no-print" aria-label="ফলাফল অনুসন্ধান ফরম">
-        <div class="form-panel-head">
-          <p class="form-head-note">ফলাফল দেখতে নিচের তথ্য প্রদান করুন</p>
-        </div>
-
-        <form id="result-form" class="board-form" novalidate>
-          <div class="form-row">
-            <label class="form-label" for="exam-select">পরীক্ষার নাম <span class="req">*</span></label>
-            <div class="form-control-wrap">
-              <select id="exam-select" name="exam" class="form-control" required>
-                <option value="monthly_feb">মাসিক টেস্ট (ফেব্রুয়ারি)</option>
-                <option value="monthly_mar">মাসিক টেস্ট (মার্চ)</option>
-                <option value="term1">প্রথম সাময়িক পরীক্ষা</option>
-                <option value="monthly_may">মাসিক টেস্ট (মে)</option>
-                <option value="monthly_jun">মাসিক টেস্ট (জুন)</option>
-                <option value="monthly_jul">মাসিক টেস্ট (জুলাই)</option>
-                <option value="term2">দ্বিতীয় সাময়িক পরীক্ষা</option>
-                <option value="monthly_sep">মাসিক টেস্ট (সেপ্টেম্বর)</option>
-                <option value="monthly_oct">মাসিক টেস্ট (অক্টোবর)</option>
-                <option value="monthly_nov">মাসিক টেস্ট (নভেম্বর)</option>
-                <option value="annual" selected>বার্ষিক পরীক্ষা</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="form-label" for="year-select">পরীক্ষার সাল <span class="req">*</span></label>
-            <div class="form-control-wrap">
-              <select id="year-select" name="year" class="form-control" required>
-                <option value="2026" selected>২০২৬</option>
-                <option value="2027">২০২৭</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="form-label" for="class-select">শ্রেণি <span class="req">*</span></label>
-            <div class="form-control-wrap">
-              <select id="class-select" name="class" class="form-control" required>
-                <option value="">শ্রেণি নির্বাচন করুন</option>
-                <option value="nursery">নার্সারি</option>
-                <option value="class1">১ম শ্রেণি</option>
-                <option value="class2">২য় শ্রেণি</option>
-                <option value="class3">৩য় শ্রেণি</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="form-label" for="roll-input">রোল নম্বর <span class="req">*</span></label>
-            <div class="form-control-wrap">
-              <input
-                id="roll-input"
-                name="roll"
-                type="text"
-                inputmode="text"
-                autocomplete="off"
-                class="form-control"
-                placeholder="বাংলা বা ইংরেজি অঙ্কে রোল লিখুন (যেমন: ৫ বা 5)"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="button" id="reset-btn" class="btn btn-secondary">রিসেট</button>
-            <button type="submit" id="search-btn" class="btn btn-primary">
-              <span class="btn-label">ফলাফল দেখুন</span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section id="error-box" class="error-panel hidden" role="alert" aria-live="polite">
-        <span class="error-mark" id="error-mark" aria-hidden="true">!</span>
-        <p id="error-message" class="error-text">এই রোলের ফল পাওয়া যায়নি</p>
-      </section>
-
-      <section id="result-card" class="marksheet-panel hidden" aria-live="polite">
-        <div class="marksheet-header">
-          <div class="ms-top-row">
+    <!-- Sticky Header & Navigation -->
+    <div class="sticky-top-wrap no-print">
+      <header class="green-banner">
+        <div class="banner-inner">
+          <div class="banner-logo-wrap">
             <img
               src="./logo.jpg"
               alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
-              class="ms-logo"
-              width="74"
-              height="74"
+              class="banner-logo"
+              width="58"
+              height="58"
             />
-            <div class="ms-institution">
-              <h2 id="res-madrasa" class="ms-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
-              <p id="res-address" class="ms-address">নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
-            </div>
           </div>
-          <div class="ms-title-block">
-            <p id="res-exam" class="ms-exam">বার্ষিক পরীক্ষা — ২০২৬</p>
-            <span class="ms-tag">নম্বরপত্র / মার্কশিট</span>
+          <div class="banner-text">
+            <h1 id="header-madrasa" data-i18n="madrasa_name">দারুত তাকওয়া নূরানী মাদ্রাসা</h1>
+            <p id="header-subtitle" data-i18n="header_subtitle">পরীক্ষার ফলাফল (মার্কশিটসহ) · ক্লাস রুটিন · ভর্তি তথ্য</p>
+            <p class="header-meta" data-i18n="header_meta">নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম · স্থাপিত ২০২৩ · 01841722228</p>
+          </div>
+          <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+            <span id="lang-toggle-label">English</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Breaking News / Exam & Admission Ticker -->
+      <div class="ticker-bar" role="region" aria-label="জরুরি ঘোষণা ও পরীক্ষার সময়সূচি">
+        <span class="ticker-badge" id="ticker-badge" data-i18n="ticker_badge">জরুরি ঘোষণা</span>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="ticker-track">
+            <span class="ticker-content" id="ticker-content-1"></span>
+            <span class="ticker-content" id="ticker-content-2" aria-hidden="true"></span>
           </div>
         </div>
+      </div>
 
-        <div class="marksheet-body">
-          <table class="info-table" aria-label="শিক্ষার্থীর তথ্য">
-            <tbody>
-              <tr>
-                <th>শিক্ষার্থীর নাম</th>
-                <td colspan="3" id="res-name" class="student-name-cell"></td>
-              </tr>
-              <tr>
-                <th>শ্রেণি</th>
-                <td id="res-class"></td>
-                <th>রোল নম্বর</th>
-                <td id="res-roll" class="bold-cell"></td>
-              </tr>
-              <tr>
-                <th>শিক্ষাবর্ষ</th>
-                <td id="res-year" class="bold-cell"></td>
-                <th>পরীক্ষার নাম</th>
-                <td id="res-exam-short"></td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- Primary Navigation Bar -->
+      <nav class="main-nav" aria-label="প্রধান মেনু">
+        <button type="button" class="nav-tab active" data-tab="results" id="nav-results">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+          <span data-i18n="nav_results">ফলাফল</span>
+        </button>
 
-          <div id="pending-banner" class="pending-notice hidden" role="status">
-            <strong>বিজ্ঞপ্তি:</strong> <span id="pending-text"></span>
+        <button type="button" class="nav-tab" data-tab="routine" id="nav-routine">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span data-i18n="nav_routine">ক্লাস রুটিন</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="admission" id="nav-admission">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          <span data-i18n="nav_admission">ভর্তি ও ফি</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="notices" id="nav-notices">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span data-i18n="nav_notices">নোটিশ ও সূচি</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="rules" id="nav-rules">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span data-i18n="nav_rules">নিয়মাবলী</span>
+        </button>
+      </nav>
+    </div>
+
+    <main class="main-container">
+      <!-- ==================== TAB 1: RESULTS ==================== -->
+      <div id="tab-results" class="tab-panel">
+        <div class="info-strip no-print" id="promotion-info-strip">
+          <strong data-i18n="promo_strip_title">নতুন শ্রেণি ও প্রমোশন নীতিমালা (২০২৭):</strong>
+          <span data-i18n="promo_strip_body">প্লে/নার্সারি-র পরিবর্তে শিশু শ্রেণি। শিশু শ্রেণি থেকে উত্তীর্ণ → ১ম শ্রেণি, অনুত্তীর্ণ → নার্সারি। ২০২৬-এর পুরনো ফলাফল অক্ষুণ্ণ রয়েছে।</span>
+        </div>
+
+        <section class="form-panel no-print" aria-label="ফলাফল অনুসন্ধান ফরম">
+          <div class="form-panel-head">
+            <p class="form-head-note" data-i18n="form_head_note">ফলাফল দেখতে নিচের তথ্য প্রদান করুন</p>
           </div>
 
-          <h3 class="subject-heading">বিষয়ভিত্তিক প্রাপ্ত নম্বর</h3>
+          <form id="result-form" class="board-form" novalidate>
+            <div class="form-row">
+              <label class="form-label" for="exam-select">
+                <span data-i18n="label_exam">পরীক্ষার নাম</span> <span class="req">*</span>
+              </label>
+              <div class="form-control-wrap">
+                <select id="exam-select" name="exam" class="form-control" required></select>
+              </div>
+            </div>
 
-          <div class="table-scroll">
-            <table class="marks-table">
-              <thead>
+            <div class="form-row">
+              <label class="form-label" for="year-select">
+                <span data-i18n="label_year">পরীক্ষার সাল</span> <span class="req">*</span>
+              </label>
+              <div class="form-control-wrap">
+                <select id="year-select" name="year" class="form-control" required></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="form-label" for="class-select">
+                <span data-i18n="label_class">শ্রেণি</span> <span class="req">*</span>
+              </label>
+              <div class="form-control-wrap">
+                <select id="class-select" name="class" class="form-control" required></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="form-label" for="roll-input">
+                <span data-i18n="label_roll">রোল নম্বর</span> <span class="req">*</span>
+              </label>
+              <div class="form-control-wrap">
+                <input
+                  id="roll-input"
+                  name="roll"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  class="form-control"
+                  placeholder="বাংলা বা ইংরেজি অঙ্কে রোল লিখুন (যেমন: ৫ বা 5)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="reset-btn" class="btn btn-secondary" data-i18n="btn_reset">রিসেট</button>
+              <button type="submit" id="search-btn" class="btn btn-primary">
+                <span class="btn-label" data-i18n="btn_search">ফলাফল দেখুন</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="error-box" class="error-panel hidden no-print" role="alert" aria-live="polite">
+          <span class="error-mark" id="error-mark" aria-hidden="true">!</span>
+          <p id="error-message" class="error-text">এই রোলের ফল পাওয়া যায়নি</p>
+        </section>
+
+        <section id="result-card" class="marksheet-panel printable-marksheet hidden" aria-live="polite">
+          <div class="marksheet-header">
+            <div class="ms-top-row">
+              <img
+                src="./logo.jpg"
+                alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
+                class="ms-logo"
+                width="74"
+                height="74"
+              />
+              <div class="ms-institution">
+                <h2 id="res-madrasa" class="ms-madrasa">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
+                <p id="res-address" class="ms-address">নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
+              </div>
+            </div>
+            <div class="ms-title-block">
+              <p id="res-exam" class="ms-exam">বার্ষিক পরীক্ষা — ২০২৬</p>
+              <span class="ms-tag" data-i18n="ms_tag">নম্বরপত্র / মার্কশিট</span>
+            </div>
+          </div>
+
+          <div class="marksheet-body">
+            <table class="info-table" aria-label="শিক্ষার্থীর তথ্য">
+              <tbody>
                 <tr>
-                  <th class="col-sl">ক্রমিক</th>
-                  <th class="col-subj">বিষয়</th>
-                  <th class="col-num">পূর্ণমান</th>
-                  <th class="col-num">পাস নম্বর</th>
-                  <th class="col-num">প্রাপ্ত নম্বর</th>
-                  <th class="col-grade">গ্রেড</th>
+                  <th data-i18n="ms_student_name">শিক্ষার্থীর নাম</th>
+                  <td colspan="3" id="res-name" class="student-name-cell"></td>
                 </tr>
-              </thead>
-              <tbody id="marks-tbody"></tbody>
-              <tfoot>
-                <tr class="marks-total-row">
-                  <td colspan="2">সর্বমোট</td>
-                  <td class="num-cell" id="tfoot-full">৮০০</td>
-                  <td class="num-cell">—</td>
-                  <td class="num-cell" id="tfoot-total"></td>
-                  <td class="num-cell" id="tfoot-grade"></td>
+                <tr>
+                  <th data-i18n="ms_class">শ্রেণি</th>
+                  <td id="res-class"></td>
+                  <th data-i18n="ms_roll">রোল নম্বর</th>
+                  <td id="res-roll" class="bold-cell"></td>
                 </tr>
-              </tfoot>
+                <tr>
+                  <th data-i18n="ms_year">শিক্ষাবর্ষ</th>
+                  <td id="res-year" class="bold-cell"></td>
+                  <th data-i18n="ms_exam_name">পরীক্ষার নাম</th>
+                  <td id="res-exam-short"></td>
+                </tr>
+              </tbody>
             </table>
-          </div>
 
-          <div class="summary-section" aria-label="ফলাফলের সারসংক্ষেপ">
-            <h3 class="subject-heading">সারসংক্ষেপ</h3>
-            <div class="summary-grid" id="summary-grid">
-              <div class="summary-item">
-                <span class="sum-label">মোট নম্বর</span>
-                <strong id="res-total" class="sum-value"></strong>
+            <div id="pending-banner" class="pending-notice hidden" role="status">
+              <strong data-i18n="ms_notice_prefix">বিজ্ঞপ্তি:</strong> <span id="pending-text"></span>
+            </div>
+
+            <h3 class="subject-heading" data-i18n="ms_subjects_heading">বিষয়ভিত্তিক প্রাপ্ত নম্বর</h3>
+
+            <div class="table-scroll">
+              <table class="marks-table">
+                <thead>
+                  <tr>
+                    <th class="col-sl" data-i18n="col_sl">ক্রমিক</th>
+                    <th class="col-subj" data-i18n="col_subject">বিষয়</th>
+                    <th class="col-num" data-i18n="col_full">পূর্ণমান</th>
+                    <th class="col-num" data-i18n="col_pass">পাস নম্বর</th>
+                    <th class="col-num" data-i18n="col_obtained">প্রাপ্ত নম্বর</th>
+                    <th class="col-grade" data-i18n="col_grade">গ্রেড</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-tbody"></tbody>
+                <tfoot>
+                  <tr class="marks-total-row">
+                    <td colspan="2" data-i18n="row_total">সর্বমোট</td>
+                    <td class="num-cell" id="tfoot-full">৮০০</td>
+                    <td class="num-cell">—</td>
+                    <td class="num-cell" id="tfoot-total"></td>
+                    <td class="num-cell" id="tfoot-grade"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="summary-section" aria-label="ফলাফলের সারসংক্ষেপ">
+              <h3 class="subject-heading" data-i18n="ms_summary_heading">সারসংক্ষেপ</h3>
+              <div class="summary-grid" id="summary-grid">
+                <div class="summary-item">
+                  <span class="sum-label" data-i18n="sum_total">মোট নম্বর</span>
+                  <strong id="res-total" class="sum-value"></strong>
+                </div>
+                <div class="summary-item">
+                  <span class="sum-label" data-i18n="sum_avg">গড়</span>
+                  <strong id="res-average" class="sum-value"></strong>
+                </div>
+                <div class="summary-item">
+                  <span class="sum-label" data-i18n="sum_grade">গ্রেড</span>
+                  <strong class="sum-value"><span id="res-grade" class="grade-pill"></span></strong>
+                </div>
+                <div class="summary-item" id="merit-item">
+                  <span class="sum-label" data-i18n="sum_merit">মেধাক্রম</span>
+                  <strong id="res-merit" class="sum-value merit-cell"></strong>
+                </div>
+                <div class="summary-item">
+                  <span class="sum-label" data-i18n="sum_result">ফলাফল</span>
+                  <strong class="sum-value"><span id="res-status" class="status-pill"></span></strong>
+                </div>
               </div>
-              <div class="summary-item">
-                <span class="sum-label">গড়</span>
-                <strong id="res-average" class="sum-value"></strong>
+
+              <div class="promotion-outcome-box" id="promotion-outcome-box">
+                <span class="promo-out-label" data-i18n="sum_promotion">পরবর্তী শ্রেণি / প্রমোশন:</span>
+                <strong id="res-promotion" class="promo-out-value"></strong>
               </div>
-              <div class="summary-item">
-                <span class="sum-label">গ্রেড</span>
-                <strong class="sum-value"><span id="res-grade" class="grade-pill"></span></strong>
+            </div>
+
+            <div class="signature-section" aria-label="স্বাক্ষর ও সিল">
+              <div class="sig-box">
+                <div class="sig-space"></div>
+                <div class="sig-line"></div>
+                <p class="sig-label" data-i18n="sig_teacher">শ্রেণি শিক্ষকের স্বাক্ষর</p>
               </div>
-              <div class="summary-item" id="merit-item">
-                <span class="sum-label">মেধাক্রম</span>
-                <strong id="res-merit" class="sum-value merit-cell"></strong>
+
+              <div class="seal-box" aria-label="মাদ্রাসার সিলের স্থান">
+                <div class="seal-circle">
+                  <span data-i18n="seal_text">মাদ্রাসার সিল</span>
+                </div>
               </div>
-              <div class="summary-item">
-                <span class="sum-label">ফলাফল</span>
-                <strong class="sum-value"><span id="res-status" class="status-pill"></span></strong>
+
+              <div class="sig-box">
+                <div class="sig-space"></div>
+                <div class="sig-line"></div>
+                <p class="sig-label" data-i18n="sig_director">পরিচালকের স্বাক্ষর</p>
               </div>
+            </div>
+
+            <div class="sheet-actions no-print">
+              <button type="button" id="print-btn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span data-i18n="btn_print">ছাপান</span>
+              </button>
+
+              <button type="button" id="copy-btn" class="btn btn-outline-green">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-btn-text" data-i18n="btn_copy">লিংক কপি করুন</span>
+              </button>
+
+              <button type="button" id="share-btn" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span data-i18n="btn_share">শেয়ার করুন</span>
+              </button>
+            </div>
+
+            <p id="toast-msg" class="toast-msg hidden no-print" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 2: TWO-SHIFT CLASS ROUTINE (2027) ==================== -->
+      <div id="tab-routine" class="tab-panel hidden">
+        <section class="marksheet-panel printable-routine" id="routine-sheet" aria-label="২০২৭ সালের দুই বেলা ক্লাস রুটিন">
+          <div class="marksheet-header">
+            <div class="ms-top-row">
+              <img
+                src="./logo.jpg"
+                alt="দারুত তাকওয়া নূরানী মাদ্রাসা লোগো"
+                class="ms-logo"
+                width="70"
+                height="70"
+              />
+              <div class="ms-institution">
+                <h2 class="ms-madrasa" data-i18n="madrasa_name">দারুত তাকওয়া নূরানী মাদ্রাসা</h2>
+                <p class="ms-address" data-i18n="madrasa_address">নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
+              </div>
+            </div>
+            <div class="ms-title-block">
+              <p class="ms-exam" data-i18n="routine_title">২০২৭ সালের দুই বেলা ক্লাস রুটিন — ২য় ও ৩য় শ্রেণি</p>
+              <span class="ms-tag" data-i18n="routine_badge">দুই বেলা ক্লাস রুটিন (শনি–বৃহস্পতিবার)</span>
             </div>
           </div>
 
-          <div class="signature-section" aria-label="স্বাক্ষর ও সিল">
-            <div class="sig-box">
-              <div class="sig-space"></div>
-              <div class="sig-line"></div>
-              <p class="sig-label">শ্রেণি শিক্ষকের স্বাক্ষর</p>
-            </div>
+          <div class="marksheet-body">
+            <!-- Shift 1: Morning Shift -->
+            <div class="shift-block">
+              <div class="shift-header shift-morning">
+                <h3 data-i18n="shift1_heading">১ম বেলা (সকালের ক্লাস — সকল শ্রেণি)</h3>
+                <span class="shift-time-pill" data-i18n="shift1_time">সকাল ৮:৩০ – দুপুর ১:০০টা</span>
+              </div>
+              <p class="shift-note" data-i18n="shift1_note">সকালের ক্লাস আগের রুটিন অনুযায়ী সকাল ৮:৩০ – দুপুর ১:০০টা পর্যন্ত চলবে। (শনি–বৃহস্পতিবার, শুক্রবার সাপ্তাহিক ছুটি।)</p>
 
-            <div class="seal-box" aria-label="মাদ্রাসার সিলের স্থান">
-              <div class="seal-circle">
-                <span>মাদ্রাসার<br />সিল</span>
+              <div class="table-scroll">
+                <table class="marks-table routine-table">
+                  <thead>
+                    <tr>
+                      <th class="col-subj" data-i18n="rt_col_class">শ্রেণি</th>
+                      <th class="col-num" data-i18n="rt_col_time">বেলা ও সময়</th>
+                      <th class="col-subj" data-i18n="rt_col_teacher">শ্রেণি শিক্ষক</th>
+                    </tr>
+                  </thead>
+                  <tbody id="morning-routine-tbody"></tbody>
+                </table>
               </div>
             </div>
 
-            <div class="sig-box">
-              <div class="sig-space"></div>
-              <div class="sig-line"></div>
-              <p class="sig-label">পরিচালকের স্বাক্ষর</p>
+            <!-- Shift 2: Afternoon Shift (Classes 2 & 3) -->
+            <div class="shift-block">
+              <div class="shift-header shift-afternoon">
+                <h3 data-i18n="shift2_heading">২য় বেলা (বিকালের বিশেষ ক্লাস — ২য় ও ৩য় শ্রেণি)</h3>
+                <span class="shift-time-pill" data-i18n="shift2_time">বিকাল ২:৩০ – ৩:৫০</span>
+              </div>
+              <p class="shift-note" data-i18n="shift2_note">নতুন শিক্ষাবর্ষ ২০২৭ থেকে ২য় ও ৩য় শ্রেণির জন্য বিকালের বিশেষ ক্লাস চালু হয়েছে।</p>
+
+              <div class="table-scroll">
+                <table class="marks-table routine-table">
+                  <thead>
+                    <tr>
+                      <th class="col-num" data-i18n="rt_col_time">বেলা ও সময়</th>
+                      <th class="col-subj" data-i18n="rt_col_subject">বিষয়</th>
+                      <th class="col-subj" data-i18n="rt_col_teacher_only">শিক্ষক</th>
+                      <th class="col-num" data-i18n="rt_col_class">শ্রেণি</th>
+                    </tr>
+                  </thead>
+                  <tbody id="afternoon-routine-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="holiday-pill-bar">
+              <strong data-i18n="routine_days_label">ক্লাসের দিন ও ছুটি:</strong>
+              <span data-i18n="routine_days_val">শনি–বৃহস্পতিবার ক্লাস, শুক্রবার সাপ্তাহিক ছুটি।</span>
+            </div>
+
+            <!-- Shishu Class Structure & Promotion Policy Card -->
+            <div class="policy-card">
+              <h3 class="policy-title" data-i18n="policy_title">নতুন শ্রেণি কাঠামো ও প্রমোশন নীতিমালা (২০২৭)</h3>
+              <ul class="policy-list" id="policy-list"></ul>
+            </div>
+
+            <div class="sheet-actions sheet-actions-2 no-print">
+              <button type="button" id="print-routine-btn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span data-i18n="btn_print_routine">রুটিন ছাপান</span>
+              </button>
+
+              <button type="button" id="copy-routine-btn" class="btn btn-outline-green">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-routine-text" data-i18n="btn_copy_routine">রুটিন লিংক কপি করুন</span>
+              </button>
+            </div>
+            <p id="routine-toast-msg" class="toast-msg hidden no-print" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 3: ADMISSION & FEES ==================== -->
+      <div id="tab-admission" class="tab-panel hidden no-print">
+        <section class="content-card">
+          <div class="card-head-green">
+            <h2 data-i18n="adm_heading">ভর্তি বিজ্ঞপ্তি — ভর্তি চলছে (শিক্ষাবর্ষ ২০২৭)</h2>
+            <span class="head-badge" data-i18n="adm_classes_badge">শিশু শ্রেণি – ৩য় শ্রেণি</span>
+          </div>
+          <div class="card-body">
+            <div class="highlight-grid">
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="adm_time_label">ভর্তির সময়</span>
+                <strong class="hl-val" data-i18n="adm_time_val">সকাল ৯:০০ – দুপুর ১২:০০টা (শনি–বৃহস্পতিবার)</strong>
+              </div>
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="adm_start_label">আনুষ্ঠানিক ক্লাস শুরু</span>
+                <strong class="hl-val" data-i18n="adm_start_val">১৫ জানুয়ারি ২০২৭</strong>
+              </div>
+            </div>
+
+            <p class="lead-text" data-i18n="adm_intro">শিশু শ্রেণি (আগে প্লে/নার্সারি), ১ম, ২য় ও ৩য় শ্রেণিতে নতুন শিক্ষাবর্ষে ভর্তি চলছে। (শিশু শ্রেণি থেকে উত্তীর্ণ শিক্ষার্থীরা ১ম শ্রেণিতে এবং অনুত্তীর্ণ শিক্ষার্থীরা নার্সারিতে যাবে।)</p>
+
+            <h3 class="subject-heading" data-i18n="adm_fee_heading">নির্ধারিত ফি তালিকা</h3>
+            <div class="table-scroll">
+              <table class="marks-table">
+                <thead>
+                  <tr>
+                    <th class="col-subj" data-i18n="fee_col_type">ফির ধরন</th>
+                    <th class="col-num" data-i18n="fee_col_amount">পরিমাণ</th>
+                  </tr>
+                </thead>
+                <tbody id="fees-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="subject-heading" style="margin-top:18px;" data-i18n="adm_docs_heading">ভর্তির প্রয়োজনীয় কাগজপত্র ও তথ্য</h3>
+            <ul class="clean-list" id="adm-docs-list"></ul>
+
+            <div class="scholarship-box" data-i18n="adm_scholarship">
+              বিশেষ সুযোগ: এতিম, অসহায়/গরিব ও মেধাবী শিক্ষার্থীদের জন্য বেতন ও ফিতে বিশেষ ছাড়/বৃত্তির ব্যবস্থা রয়েছে।
+            </div>
+
+            <div class="contact-strip">
+              <span data-i18n="adm_contact">যোগাযোগ: 01841722228 (ফোন ও WhatsApp) · নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</span>
             </div>
           </div>
+        </section>
+      </div>
 
-          <div class="sheet-actions no-print">
-            <button type="button" id="print-btn" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              <span>ছাপান</span>
-            </button>
-
-            <button type="button" id="copy-btn" class="btn btn-outline-green">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span id="copy-btn-text">লিংক কপি করুন</span>
-            </button>
-
-            <button type="button" id="share-btn" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="18" cy="5" r="3"></circle>
-                <circle cx="6" cy="12" r="3"></circle>
-                <circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-              </svg>
-              <span>শেয়ার করুন</span>
-            </button>
+      <!-- ==================== TAB 4: NOTICES & EXAM/HOLIDAY SCHEDULE ==================== -->
+      <div id="tab-notices" class="tab-panel hidden no-print">
+        <section class="content-card">
+          <div class="card-head-green">
+            <h2 data-i18n="notice_exam_heading">২০২৭ সালের পরীক্ষার সময়সূচি ও ছুটির ক্যালেন্ডার</h2>
           </div>
+          <div class="card-body">
+            <div class="pending-notice" style="margin-bottom:16px;">
+              <strong data-i18n="reexam_title">৩য় শ্রেণি বোর্ড রি-এক্সাম:</strong>
+              <span data-i18n="reexam_body">শুক্রবার, ৮ জানুয়ারি ২০২৭ (২০২৬ সালের Pending শিক্ষার্থীদের জন্য)।</span>
+            </div>
 
-          <p id="toast-msg" class="toast-msg hidden no-print" role="status" aria-live="polite"></p>
-        </div>
-      </section>
+            <div class="table-scroll">
+              <table class="marks-table">
+                <thead>
+                  <tr>
+                    <th class="col-sl" data-i18n="col_sl">ক্রমিক</th>
+                    <th class="col-subj" data-i18n="label_exam">পরীক্ষার নাম</th>
+                    <th class="col-num" data-i18n="col_exam_date">সম্ভাব্য মাস / তারিখ</th>
+                    <th class="col-num" data-i18n="col_full">পূর্ণমান</th>
+                    <th class="col-num" data-i18n="col_pass">পাস নম্বর</th>
+                  </tr>
+                </thead>
+                <tbody id="exam-calendar-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="holiday-pill-bar" style="margin-top:16px;">
+              <strong data-i18n="holiday_cal_title">বার্ষিক ছুটির ক্যালেন্ডার:</strong>
+              <span data-i18n="holiday_cal_body">প্রতি শুক্রবার সাপ্তাহিক ছুটি (মাদ্রাসা বন্ধ)। সরকারি ও ধর্মীয় ছুটির তারিখ মাদ্রাসার নোটিশের মাধ্যমে জানানো হবে।</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-card" style="margin-top:18px;">
+          <div class="card-head-green">
+            <h2 data-i18n="notices_board_heading">গুরুত্বপূর্ণ নোটিশ বোর্ড</h2>
+          </div>
+          <div class="card-body" id="notices-list"></div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 5: RULES & NASIHAT ==================== -->
+      <div id="tab-rules" class="tab-panel hidden no-print">
+        <section class="content-card">
+          <div class="card-head-green">
+            <h2 data-i18n="rules_heading">মাদ্রাসার নিয়মাবলী ও পরিচালকের নসিহত</h2>
+          </div>
+          <div class="card-body">
+            <div class="highlight-grid">
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="rules_morning_lbl">সকালের ক্লাস (সকল শ্রেণি)</span>
+                <strong class="hl-val" data-i18n="rules_morning_val">শনি–বৃহস্পতিবার: সকাল ৮:৩০ – দুপুর ১:০০টা</strong>
+              </div>
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="rules_afternoon_lbl">বিকালের ক্লাস (২য় ও ৩য় শ্রেণি)</span>
+                <strong class="hl-val" data-i18n="rules_afternoon_val">বিকাল ২:৩০ – ৩:১০ (ইংরেজি) ও ৩:১১ – ৩:৫০ (গণিত)</strong>
+              </div>
+            </div>
+
+            <div class="policy-card" style="margin-top:14px;">
+              <h3 class="policy-title" data-i18n="rules_class_title">শ্রেণিসমূহ ও প্রমোশন নিয়ম</h3>
+              <p class="lead-text" style="margin-bottom:0;" data-i18n="rules_class_body">শ্রেণিসমূহ: শিশু শ্রেণি (আগে প্লে/নার্সারি), ১ম, ২য় ও ৩য় শ্রেণি। শিশু শ্রেণি থেকে উত্তীর্ণ শিক্ষার্থীরা ১ম শ্রেণিতে এবং অনুত্তীর্ণ শিক্ষার্থীরা নার্সারিতে যাবে। প্রতি শুক্রবার সাপ্তাহিক ছুটি।</p>
+            </div>
+
+            <h3 class="subject-heading" style="margin-top:18px;" data-i18n="nasihat_heading">পরিচালকের ১০টি নসিহত (শিশু থেকে ৩য় শ্রেণির শিক্ষার্থীদের জন্য)</h3>
+            <ol class="nasihat-list" id="nasihat-list"></ol>
+
+            <div class="contact-strip">
+              <span data-i18n="rules_contact">যোগাযোগ: 01841722228 · নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</span>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer no-print">
-      <p>দারুত তাকওয়া নূরানী মাদ্রাসা &bull; নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম</p>
+      <p data-i18n="footer_text">দারুত তাকওয়া নূরানী মাদ্রাসা · নুনু চৌধুরী বাড়ি জামে মসজিদ সংলগ্ন, ছদাহা, সাতকানিয়া, চট্টগ্রাম · যোগাযোগ: 01841722228</p>
     </footer>
   </div>
 
